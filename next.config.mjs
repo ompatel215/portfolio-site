@@ -3,6 +3,12 @@ import { withContentCollections } from "@content-collections/next";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    return {
+      // The home page is a hand-built static page in public/home.html.
+      beforeFiles: [{ source: "/", destination: "/home.html" }],
+    };
+  },
   async headers() {
     return [
       {
